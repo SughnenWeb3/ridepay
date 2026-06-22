@@ -44,3 +44,7 @@ next-env.d.ts
 hardhat-contracts/artifacts/
 hardhat-contracts/cache/
 hardhat-contracts/typechain-types/
+
+# agents
+.agents/
+skills-lock.json
