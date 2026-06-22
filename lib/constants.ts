@@ -1,5 +1,5 @@
 export const CELO_MAINNET_CHAIN_ID = 42220;
-export const CELO_ALFAJORES_CHAIN_ID = 44787;
+export const CELO_SEPOLIA_CHAIN_ID = 11142220;
 
 export interface TokenConfig {
   symbol: string;
@@ -29,23 +29,23 @@ export const TOKENS: { [chainId: number]: TokenConfig[] } = {
       decimals: 6,
     },
   ],
-  [CELO_ALFAJORES_CHAIN_ID]: [
+  [CELO_SEPOLIA_CHAIN_ID]: [
     {
       symbol: "USDT",
       address: "0xd077A400968890Eacc75cdc901F0356c943e4fDb",
-      feeCurrencyAddress: "0xEF4d55D6dE8e8d73232827Cd1e9b2F2dBb45bC80", // Fallback to USDm for fees on testnet
+      feeCurrencyAddress: "0x4822e58de6f5e485eF90df51C41CE01721331dC0", // USDT adapter
       decimals: 6,
     },
     {
       symbol: "USDm",
-      address: "0xEF4d55D6dE8e8d73232827Cd1e9b2F2dBb45bC80",
-      feeCurrencyAddress: "0xEF4d55D6dE8e8d73232827Cd1e9b2F2dBb45bC80",
+      address: "0xdE9e4C3ce781b4bA68120d6261cbad65ce0aB00b",
+      feeCurrencyAddress: "0xdE9e4C3ce781b4bA68120d6261cbad65ce0aB00b", // USDm token==adapter
       decimals: 18,
     },
     {
       symbol: "USDC",
-      address: "0x01C5C0122039549AD1493B8220cABEdD739BC44E",
-      feeCurrencyAddress: "0xEF4d55D6dE8e8d73232827Cd1e9b2F2dBb45bC80", // Fallback to USDm for fees on testnet
+      address: "0x2F25deB3848C207fc8E0c34035B3Ba7fC157602B",
+      feeCurrencyAddress: "0x4822e58de6f5e485eF90df51C41CE01721331dC0", // USDC adapter
       decimals: 6,
     },
   ],
@@ -54,7 +54,7 @@ export const TOKENS: { [chainId: number]: TokenConfig[] } = {
 // Gateway addresses (change when deployed)
 export const GATEWAY_ADDRESSES: { [chainId: number]: `0x${string}` | "" } = {
   [CELO_MAINNET_CHAIN_ID]: "",
-  [CELO_ALFAJORES_CHAIN_ID]: "", // We can leave it empty to trigger the direct transfer fallback, or fill it when deployed.
+  [CELO_SEPOLIA_CHAIN_ID]: "", // We can leave it empty to trigger the direct transfer fallback, or fill it when deployed.
 };
 
 export const GATEWAY_ABI = [

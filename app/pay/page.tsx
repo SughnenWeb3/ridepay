@@ -17,7 +17,7 @@ import {
   GATEWAY_ADDRESSES,
   GATEWAY_ABI,
   ERC20_ABI,
-  CELO_ALFAJORES_CHAIN_ID,
+  CELO_SEPOLIA_CHAIN_ID,
   CELO_MAINNET_CHAIN_ID,
 } from "../../lib/constants";
 import { addTransaction, updateTransactionStatus } from "../../lib/db";
@@ -31,7 +31,7 @@ function PayForm() {
   const initCurrency = searchParams.get("currency") || "USDT";
 
   const [address, setAddress] = useState<`0x${string}` | null>(null);
-  const [chainId, setChainId] = useState<number>(CELO_ALFAJORES_CHAIN_ID);
+  const [chainId, setChainId] = useState<number>(CELO_SEPOLIA_CHAIN_ID);
   const [exchangeRate, setExchangeRate] = useState<number>(1375);
   const [balances, setBalances] = useState<{ [symbol: string]: string }>({});
   const [selectedToken, setSelectedToken] = useState<string>(initCurrency);
@@ -86,7 +86,7 @@ function PayForm() {
 
   const fetchBalances = async (addr: `0x${string}`, cid: number) => {
     const pub = getPub(cid);
-    const tokens = TOKENS[cid] || TOKENS[CELO_ALFAJORES_CHAIN_ID];
+    const tokens = TOKENS[cid] || TOKENS[CELO_SEPOLIA_CHAIN_ID];
     const result: { [s: string]: string } = {};
     let maxSym = tokens[0]?.symbol || "USDT";
     let maxVal = 0;
@@ -115,7 +115,7 @@ function PayForm() {
     setErrMsg("");
 
     try {
-      const tokens = TOKENS[chainId] || TOKENS[CELO_ALFAJORES_CHAIN_ID];
+      const tokens = TOKENS[chainId] || TOKENS[CELO_SEPOLIA_CHAIN_ID];
       const token = tokens.find((t) => t.symbol === selectedToken);
       if (!token) throw new Error("Token config missing");
 
@@ -296,7 +296,7 @@ function PayForm() {
   }
 
   /* ─── Token selector ─── */
-  const tokens = TOKENS[chainId] || TOKENS[CELO_ALFAJORES_CHAIN_ID];
+  const tokens = TOKENS[chainId] || TOKENS[CELO_SEPOLIA_CHAIN_ID];
 
   return (
     <div className="flex flex-col justify-between h-full animate-fade-in">

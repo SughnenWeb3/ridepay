@@ -16,7 +16,7 @@ import {
 } from "../../lib/db";
 import {
   TOKENS,
-  CELO_ALFAJORES_CHAIN_ID,
+  CELO_SEPOLIA_CHAIN_ID,
   CELO_MAINNET_CHAIN_ID,
   ERC20_ABI,
 } from "../../lib/constants";
@@ -29,7 +29,7 @@ export default function TerminalPage() {
   const [amount, setAmount] = useState("");
 
   const [driverAddress, setDriverAddress] = useState<`0x${string}` | null>(null);
-  const [chainId, setChainId] = useState<number>(CELO_ALFAJORES_CHAIN_ID);
+  const [chainId, setChainId] = useState<number>(CELO_SEPOLIA_CHAIN_ID);
   const [exchangeRate, setExchangeRate] = useState<number>(1600);
   const [balances, setBalances] = useState<{ [symbol: string]: string }>({});
   const [isDemo, setIsDemo] = useState(false);
@@ -145,7 +145,7 @@ export default function TerminalPage() {
     }
 
     const pub = getPublicClient(cid);
-    const tokenList = TOKENS[cid] || TOKENS[CELO_ALFAJORES_CHAIN_ID];
+    const tokenList = TOKENS[cid] || TOKENS[CELO_SEPOLIA_CHAIN_ID];
     const result: { [s: string]: string } = {};
     await Promise.all(
       tokenList.map(async (t) => {
